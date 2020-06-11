@@ -83,3 +83,46 @@ sudo apt-get install mysql-server
 sudo systemctl status mysql
 ```
 
+***
+
+### 5. Configure Nginx Use PHP Processor
+
+ * Create file config:
+```
+sudo nano /etc/nginx/sites-available/phpinfo
+```
+
+ * Thêm dòng sau:
+```
+server {
+    listen 80;
+    listen [::]:80;
+
+    root /var/www/html;
+    index index.php index.html index.htm index.nginx-debian.html;
+
+    server_name server_domain_or_IP;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/run/php/php7.2-fpm.sock;
+    }
+
+    location ~ /\.ht {
+        deny all;
+    }
+}
+```
+ * Symlink
+```
+sudo ln -s /etc/nginx/sites-available/phpinfo /etc/nginx/sites-enabled/
+```
+ * Restart Nginx:
+```
+sudo nginx -t
+sudo systemctl restart nginx
+```
