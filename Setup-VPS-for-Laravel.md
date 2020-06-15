@@ -5,18 +5,6 @@
 sudo apt-get update
 sudo apt-get install nginx
 ```
- * Enable firewall Nginx
-```
-sudo ufw enable
-```
- * Config firewall Nginx
-```
-sudo ufw app list
-```
- * Allow HTTP Service
-```
-sudo ufw allow 'Nginx HTTP'
-```
  * Check Web Server
 ```
 systemctl status nginx
